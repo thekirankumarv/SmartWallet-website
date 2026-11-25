@@ -8,7 +8,7 @@ import { FAQ, GROUPS, RELEASES, shot, SHOTS, SHOWCASE, WAYS } from './data';
 const ease = [0.22, 1, 0.36, 1] as const;
 
 type Release = { url: string; version: string; size: string };
-const FALLBACK: Release = { url: RELEASES, version: 'v1.2.0', size: '19 MB' };
+const FALLBACK: Release = { url: RELEASES, version: 'v1.3.0', size: '19 MB' };
 let pending: Promise<Release> | undefined;
 
 const loadRelease = () =>
@@ -478,6 +478,7 @@ export function Faq() {
     <div className="faq">
       {FAQ.map((f, n) => (
         <Reveal key={f.q} delay={n * 0.03} y={16}>
+          {f.group !== FAQ[n - 1]?.group && <h3 className="faq-group">{f.group}</h3>}
           <div className={`qa${open === n ? ' qa-on' : ''}`}>
             <button className="qa-q" onClick={() => setOpen(open === n ? undefined : n)} aria-expanded={open === n}>
               <span>{f.q}</span>
