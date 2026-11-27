@@ -56,10 +56,32 @@ export function DownloadButton({ big, label = 'Download for Android' }: { big?: 
   );
 }
 
+function useLoaded(src: string) {
+  const [loaded, setLoaded] = useState<string>();
+  const ref = useCallback((img: HTMLImageElement | null) => {
+    if (img?.complete && img.naturalWidth) setLoaded(img.getAttribute('src') ?? undefined);
+  }, []);
+  return [loaded === src ? ' is-loaded' : '', ref, () => setLoaded(src)] as const;
+}
+
+const Skel = () => (
+  <div className="phone-skel" aria-hidden>
+    <i />
+    <i />
+    <i />
+    <i />
+    <i />
+    <i />
+  </div>
+);
+
 export function Phone({ id, alt, className = '', priority }: { id: string; alt?: string; className?: string; priority?: boolean }) {
+  const src = shot(id);
+  const [loaded, ref, onLoad] = useLoaded(src);
   return (
-    <div className={`phone ${className}`}>
-      <img src={shot(id)} alt={alt ?? ''} loading={priority ? 'eager' : 'lazy'} decoding="async" draggable={false} />
+    <div className={`phone ${className}${loaded}`}>
+      <Skel />
+      <img key={src} ref={ref} src={src} alt={alt ?? ''} loading={priority ? 'eager' : 'lazy'} decoding="async" draggable={false} onLoad={onLoad} />
     </div>
   );
 }
@@ -166,6 +188,7 @@ function Chip({ children, className, x, y, depth, delay }: { children: ReactNode
 export function HeroVisual() {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
+  const [heroLoaded, heroRef, heroOnLoad] = useLoaded(shot(HERO_CYCLE[i]));
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 80, damping: 18 });
@@ -200,10 +223,13 @@ export function HeroVisual() {
           <Phone id="11-scan-review" alt="Bill scan results screen" priority />
         </motion.div>
         <motion.div className="hero-main" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 1, ease }}>
-          <div className="phone">
+          <div className={`phone${heroLoaded}`}>
+            <Skel />
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.img
                 key={HERO_CYCLE[i]}
+                ref={heroRef}
+                onLoad={heroOnLoad}
                 src={shot(HERO_CYCLE[i])}
                 alt="SmartWallet app screen"
                 initial={{ opacity: 0, scale: 1.06 }}
@@ -306,6 +332,7 @@ export function Ways() {
 
 export function Showcase() {
   const [active, setActive] = useState(0);
+  const [showLoaded, showRef, showOnLoad] = useLoaded(shot(SHOWCASE[active].shot));
   return (
     <div className="showcase">
       <div className="showcase-list">
@@ -335,10 +362,13 @@ export function Showcase() {
       <div className="showcase-stage">
         <div className="showcase-sticky">
           <div className="stage-glow" aria-hidden />
-          <div className="phone phone-lg">
+          <div className={`phone phone-lg${showLoaded}`}>
+            <Skel />
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.img
                 key={SHOWCASE[active].shot}
+                ref={showRef}
+                onLoad={showOnLoad}
                 src={shot(SHOWCASE[active].shot)}
                 alt={SHOWCASE[active].title}
                 initial={{ opacity: 0, y: 40, scale: 0.98 }}

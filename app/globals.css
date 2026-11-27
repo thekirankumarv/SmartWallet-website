@@ -622,8 +622,72 @@ h4 {
   object-fit: cover;
   object-position: top;
   border-radius: 12cqw;
-  background: var(--bg);
   user-select: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.phone.is-loaded img {
+  opacity: 1;
+}
+
+.phone-skel {
+  position: absolute;
+  inset: 3.4cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 4cqw;
+  padding: 16cqw 7cqw 0;
+  border-radius: 12cqw;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.phone-skel i {
+  height: 10cqw;
+  border-radius: 4cqw;
+  background: var(--card2);
+}
+
+.phone-skel i:nth-child(1) {
+  width: 45%;
+  height: 7cqw;
+}
+
+.phone-skel i:nth-child(2) {
+  height: 42cqw;
+  border-radius: 7cqw;
+  background: linear-gradient(135deg, rgba(139, 124, 255, 0.22), var(--card2) 70%);
+}
+
+.phone-skel i:nth-child(3) {
+  width: 60%;
+  height: 6cqw;
+  margin-top: 3cqw;
+}
+
+.phone-skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: skel 1.4s ease-in-out infinite;
+}
+
+.phone.is-loaded .phone-skel {
+  visibility: hidden;
+  transition: visibility 0s 0.4s;
+}
+
+.phone.is-loaded .phone-skel::after {
+  animation: none;
+}
+
+@keyframes skel {
+  to {
+    transform: translateX(100%);
+  }
 }
 
 .phone::after {
