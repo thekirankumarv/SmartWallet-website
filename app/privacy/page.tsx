@@ -14,7 +14,7 @@ export default function Privacy() {
         ← SmartWallet
       </a>
       <h1>Privacy policy</h1>
-      <p className="lead">Effective 15 November 2026</p>
+      <p className="lead">Effective 27 November 2026</p>
       <p>
         SmartWallet is a free personal finance app for Android. This policy explains what data the app handles, where it goes, and how you can delete it. It applies to the SmartWallet app and to this website.
       </p>
@@ -56,6 +56,12 @@ export default function Privacy() {
       <p>
         App lock uses Android’s own fingerprint, face and screen lock prompt. Your phone does the check and only tells SmartWallet whether it succeeded; the app never sees or stores your fingerprint, face data or
         PIN.
+      </p>
+
+      <h2>Home-screen widget (optional)</h2>
+      <p>
+        If you add the widget, it shows today’s safe-to-spend amount and this month’s spending on your home screen. It is drawn on your phone from the same local data and sends nothing anywhere. When amounts
+        are hidden in the app, the widget shows •••• instead.
       </p>
 
       <h2>Backups</h2>
