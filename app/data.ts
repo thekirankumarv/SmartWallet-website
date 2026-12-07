@@ -16,6 +16,7 @@ import {
   Search,
   Sparkles,
   Tags,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -30,7 +31,7 @@ export interface Shot {
   group: string;
 }
 
-export const GROUPS = ['Home', 'Bank SMS', 'Transactions', 'Voice', 'Bill scan', 'Stats', 'Money', 'Planning', 'Settings'] as const;
+export const GROUPS = ['Home', 'Bank SMS', 'Transactions', 'Voice', 'Bill scan', 'Split bill', 'Stats', 'Money', 'Planning', 'Settings'] as const;
 
 export const SHOTS: Shot[] = [
   { id: '01-home', title: 'Your money at a glance', group: 'Home' },
@@ -56,6 +57,10 @@ export const SHOTS: Shot[] = [
   { id: '10-scanning', title: 'AI reads every line', group: 'Bill scan' },
   { id: '11-scan-review', title: 'One expense per item', group: 'Bill scan' },
   { id: '12-scanned-bills', title: 'Every bill, kept', group: 'Bill scan' },
+  { id: '46-split-start', title: 'Split a bill with friends', group: 'Split bill' },
+  { id: '47-split-assign', title: 'Tap who had what', group: 'Split bill' },
+  { id: '48-split', title: 'Everyone’s fair share', group: 'Split bill' },
+  { id: '49-split-qr', title: 'Collect by UPI QR', group: 'Split bill' },
   { id: '18-stats', title: 'Monthly stats', group: 'Stats' },
   { id: '19-stats-categories', title: 'Categories, tags and budgets', group: 'Stats' },
   { id: '20-stats-yearly', title: 'The whole year', group: 'Stats' },
@@ -78,6 +83,7 @@ export const SHOTS: Shot[] = [
   { id: '36-currency', title: 'Pick your currency', group: 'Settings' },
   { id: '34-help', title: 'Help & FAQ built in', group: 'Settings' },
   { id: '35-update', title: 'In-app updates', group: 'Settings' },
+  { id: '50-recently-deleted', title: 'Undo and recently deleted', group: 'Settings' },
 ];
 
 export const WAYS = [
@@ -150,7 +156,7 @@ export const SHOWCASE = [
     shot: '04-hold-to-peek',
     kicker: 'Hold to peek',
     title: 'Details without opening anything',
-    body: 'Hold any entry to see its full details, then let go. Tap to edit. Every delete asks first.',
+    body: 'Hold any entry to see its full details, then let go. Tap to edit. Deleted something by mistake? Tap Undo, or restore it within 30 days.',
     points: ['Category, account, date and time', 'Full note and tags', 'Haptic feedback throughout'],
   },
   {
@@ -159,6 +165,13 @@ export const SHOWCASE = [
     title: 'Every bill kept with its photo',
     body: 'Each scanned bill stays in Scanned bills with its photo and the expenses it created, so you can always check what the AI saved.',
     points: ['Up to 5 photos for long bills', 'Gallery images and PDFs too', 'Warns when items don’t match the total'],
+  },
+  {
+    shot: '48-split',
+    kicker: 'Split a bill',
+    title: 'Dinner with friends, split fairly',
+    body: 'Scan the bill or type it in, add who’s eating, then tap everyone who had each dish. GST, service charge and discounts are shared by what each person ordered, and the shares add up to the bill to the paisa.',
+    points: ['Collect each share with a UPI QR', 'Mark who has paid, share to the group chat', 'Add your own share as an expense'],
   },
   {
     shot: '18-stats',
@@ -237,8 +250,9 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string; color: s
   { icon: Sparkles, title: 'Ask SmartWallet', body: 'Type or speak questions like “milk and curd last month” or “why did I spend more?”. Answered on your phone, and it says so when it isn’t sure instead of guessing.', color: '#B57CFF', wide: true },
   { icon: LockKeyhole, title: 'App lock', body: 'Fingerprint, face or screen lock to open.', color: '#8B7CFF' },
   { icon: Mic, title: 'Voice entry', body: 'Say several expenses in one go. It matches your accounts, categories and tags.', color: '#8B7CFF', wide: true },
-  { icon: ScanLine, title: 'AI bill scanning', body: 'Each line on the bill becomes its own expense with the right category.', color: '#FFB547', wide: true },
   { icon: ChartPie, title: 'Stats & budgets', body: 'Monthly and yearly breakdowns, budget alerts at 80% and 100%, and a Year in review.', color: '#5AB2FF' },
+  { icon: ScanLine, title: 'AI bill scanning', body: 'Each line on the bill becomes its own expense with the right category.', color: '#FFB547', wide: true },
+  { icon: Users, title: 'Split a bill', body: 'Tap who had each dish. Taxes are shared fairly, and friends pay their exact share by scanning a UPI QR.', color: '#FF7CE0', wide: true },
   { icon: Landmark, title: 'Accounts & net worth', body: 'Bank, cash, wallet, FD and custom types, with a 12-month net worth chart.', color: '#2FD9A0' },
   { icon: CreditCard, title: 'Credit cards', body: 'Limit, utilisation, statement and due days.', color: '#FF5D73' },
   { icon: House, title: 'Loans', body: 'EMIs, monthly interest, payoff date and a pay-extra planner.', color: '#FF9466' },
@@ -253,7 +267,7 @@ export const FEATURES: { icon: LucideIcon; title: string; body: string; color: s
 ];
 
 export const INSTALL = [
-  { title: 'Download the APK', body: 'Tap Download on your Android phone. It’s about 19 MB.' },
+  { title: 'Download the APK', body: 'Tap Download on your Android phone. It’s about 20 MB.' },
   { title: 'Open the file', body: 'Open it from your notifications or the Downloads folder.' },
   { title: 'Allow the install', body: 'If Android asks, allow “Install unknown apps” for your browser. If Play Protect blocks it, see the FAQ below.' },
   { title: 'Add your first account', body: 'Open SmartWallet, add a bank or cash account, and start logging.' },
@@ -292,6 +306,8 @@ export const FAQ: { group: string; q: string; a: string }[] = [
   { group: 'Features', q: 'Are my SMS sent anywhere?', a: 'No. SMS are read on your phone only, never uploaded and never sent to Gemini. The message text isn’t stored or backed up. Android calls the permission “send and view SMS”, but SmartWallet only reads.' },
   { group: 'Features', q: 'The SMS permission is greyed out or says “restricted setting”. How do I allow it?', a: 'Android 13 and newer blocks SMS access for apps installed from an APK until you allow it once. Open App info → Permissions → SMS and tap the greyed-out Allow, then OK. Go back to App info, tap ⋮ in the top-right corner → Allow restricted settings and confirm. Now Permissions → SMS → Allow works. Turn on Suggest from bank SMS again.' },
   { group: 'Features', q: 'Why is the category already filled in when I type a note?', a: 'SmartWallet remembers which category you usually pick for a shop or item. Type “dmart” or “swiggy” in the note of a new entry and it fills in the category you used most for it. It never overrides a category you picked yourself.' },
+  { group: 'Features', q: 'How do I split a bill with friends?', a: 'Tap Split bill on Home. Scan the bill or type it in, set how many people, then tap everyone who had each item. Taxes, service charge and discounts are shared by how much each person ordered. Add your UPI ID once and tap Collect to show a QR a friend scans with GPay, PhonePe or any UPI app to pay their exact share. Splits stay on your phone and aren’t counted as your spending unless you tap Add my share.' },
+  { group: 'Features', q: 'I deleted something by mistake. Can I get it back?', a: 'Yes. Tap Undo right after deleting, or go to Settings → Recently deleted. Entries, reminders, categories and scanned bills stay there for 30 days, then they’re removed for good.' },
   { group: 'Features', q: 'Will I get a warning before I go over a budget?', a: 'Yes, if notifications are allowed. You get one notification when a category reaches 80% of its monthly budget and another when it’s used up. They show the percentage, never the amount.' },
   { group: 'Features', q: 'Is there a home-screen widget?', a: 'Yes. Long-press your home screen → Widgets → SmartWallet. It shows how much is safe to spend today and what you’ve spent this month, with a + button to add an entry. It shows •••• when amounts are hidden in the app.' },
   { group: 'Features', q: 'What are the app icon shortcuts?', a: 'Long-press the SmartWallet icon to jump straight to Add expense, Ask or Scan bill. Drag any of them onto your home screen as its own button.' },

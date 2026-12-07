@@ -32,7 +32,7 @@ export default function Home() {
           <div className="hero-copy">
             <Reveal>
               <span className="pill">
-                <AndroidIcon size={14} /> Now on Android · v1.3
+                <AndroidIcon size={14} /> Now on Android · v1.4
               </span>
             </Reveal>
             <Reveal delay={0.08}>
@@ -205,7 +205,7 @@ export default function Home() {
                 <ul className="ticks">
                   <li>Android 7.0 or newer</li>
                   <li>64-bit (arm64) phone: almost every phone from recent years</li>
-                  <li>About 19 MB of space</li>
+                  <li>About 20 MB of space</li>
                   <li>Internet only for voice, bill scanning and updates</li>
                 </ul>
               </div>
