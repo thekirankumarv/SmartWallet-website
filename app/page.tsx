@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUpRight, BadgeCheck, CloudOff, HardDrive, KeyRound, Loc
 import { asset, FEATURES, GEMINI, INSTALL, REPO, SHOTS } from './data';
 import { AndroidIcon, DownloadButton, Faq, Gallery, HeroVisual, MotionRoot, Nav, Phone, Reveal, ScrollBar, Showcase, Spotlight, Ways } from './ui';
 
-const MARQUEE = ['Free forever', 'No ads', 'No sign-up', 'Works offline', 'Ask SmartWallet', 'Bank SMS suggestions', 'App lock', 'Voice entry', 'AI bill scanning', 'Budgets', 'Credit cards', 'Loans & EMIs', 'Reminders', 'Google Drive backup', 'PDF statements', 'CSV import & export', 'Hide amounts', '40 currencies', '₹ Indian number format'];
+const MARQUEE = ['Free forever', 'No ads', 'No sign-up', 'Works offline', 'Ask SmartWallet', 'Bank SMS suggestions', 'App lock', 'Voice entry', 'AI bill scanning', 'Budgets', 'Credit cards', 'Loans & EMIs', 'Reminders', 'Google Drive backup', 'Bank check', 'PDF statements', 'CSV import & export', 'Hide amounts', '40 currencies', '₹ Indian number format'];
 
 function Head({ kicker, title, sub }: { kicker: string; title: React.ReactNode; sub?: string }) {
   return (
@@ -153,10 +153,10 @@ export default function Home() {
               <div className="privacy-list">
                 {[
                   [HardDrive, 'Stored on your phone', 'All your data lives in one file on your phone. No account, no server, no analytics.'],
-                  [Sparkles, 'AI only when you ask', 'Voice clips and bill photos go to Google Gemini only when you use those features. Ask SmartWallet answers on your phone. Balances and past transactions never leave.'],
+                  [Sparkles, 'AI only when you ask', 'Voice clips, bill photos and PDF bank statements go to Google Gemini only when you use those features. Ask SmartWallet answers on your phone. The entries and balances you keep in the app are never sent.'],
                   [Lock, 'SMS stay on your phone', 'Bank SMS are read on your phone only, never uploaded or sent to AI. Add App lock to open SmartWallet with your fingerprint.'],
                   [CloudOff, 'Backups go where you choose', 'Save a backup to Google Drive or anywhere else. Restore it on a new phone in seconds.'],
-                  [WifiOff, 'Works offline', 'Everything except voice, bill scanning and update checks works with no internet at all, including bank SMS suggestions.'],
+                  [WifiOff, 'Works offline', 'Everything except voice, bill scanning, PDF bank statements and update checks works with no internet at all, including bank SMS suggestions.'],
                 ].map(([Icon, t, b], i) => {
                   const I = Icon as typeof HardDrive;
                   return (
@@ -273,7 +273,7 @@ export default function Home() {
               <h2>
                 Start tracking <span className="grad">today.</span>
               </h2>
-              <p>Free. No ads. No sign-up. Your data never leaves your phone.</p>
+              <p>Free. No ads. No sign-up. No SmartWallet server.</p>
               <DownloadButton big />
               <a href={`${REPO}/releases`} className="final-link" target="_blank" rel="noreferrer">
                 All versions and release notes <ArrowUpRight size={14} />

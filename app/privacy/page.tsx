@@ -44,6 +44,14 @@ export default function Privacy() {
         Gemini along with your account, category and tag names, so it can work out what you meant. Amounts, balances and transactions are not sent, and the answer is still calculated on your phone.
       </p>
 
+      <h2>Bank check (optional)</h2>
+      <p>
+        Bank check compares a bank statement you add with your entries. Excel and CSV files are read on your phone and are not uploaded. A PDF is sent directly from your phone to Google Gemini with your own API
+        key, only after you agree each time. The PDF contains whatever your bank printed on it, such as your name, address, account number, payments and balances. Your SmartWallet entries are not sent with it.
+        Google processes that request under its own terms and privacy policy. The app deletes its copy of the statement once it has been read, and the result 24 hours after the check started (or the next time you
+        open the app after that), or as soon as you discard it. Neither is included in backups.
+      </p>
+
       <h2>Bank SMS (optional, Android)</h2>
       <p>
         If you turn on Suggest from bank SMS, SmartWallet asks for Android’s SMS permission and reads SMS on your phone to find bank, card and UPI payments. It reads only; it never sends SMS. Messages are read on
